@@ -1,5 +1,5 @@
 /**
- * Nyra Opticals - Master Application Logic
+ * Nayra Opticals - Master Application Logic
  * High-performance vanilla JavaScript powering interactive optical features
  */
 
@@ -7,9 +7,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- Master Catalog Data ---
   const products = [
     {
-      id: 'nyra-01',
+      id: 'nayra-01',
       name: 'Aurelius Heritage',
-      brand: 'Nyra Atelier',
+      brand: 'Nayra Atelier',
       category: 'eyeglasses',
       shape: 'Square',
       gender: 'Unisex',
@@ -31,9 +31,9 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     {
-      id: 'nyra-02',
+      id: 'nayra-02',
       name: 'Kallisto Ultra-Light',
-      brand: 'Nyra Titanium',
+      brand: 'Nayra Titanium',
       category: 'titanium',
       shape: 'Round',
       gender: 'Unisex',
@@ -55,9 +55,9 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     {
-      id: 'nyra-03',
+      id: 'nayra-03',
       name: 'Solstice Polarized',
-      brand: 'Nyra Sun',
+      brand: 'Nayra Sun',
       category: 'sunglasses',
       shape: 'Aviator',
       gender: 'Men',
@@ -79,9 +79,9 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     {
-      id: 'nyra-04',
+      id: 'nayra-04',
       name: 'Lumina BlueGuard',
-      brand: 'Nyra ScreenCare',
+      brand: 'Nayra ScreenCare',
       category: 'blue-light',
       shape: 'Cat-Eye',
       gender: 'Women',
@@ -103,9 +103,9 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     {
-      id: 'nyra-05',
+      id: 'nayra-05',
       name: 'Vanguard Hexagonal',
-      brand: 'Nyra Atelier',
+      brand: 'Nayra Atelier',
       category: 'eyeglasses',
       shape: 'Geometric',
       gender: 'Unisex',
@@ -127,9 +127,9 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     {
-      id: 'nyra-06',
+      id: 'nayra-06',
       name: 'Metropolis Browline',
-      brand: 'Nyra Atelier',
+      brand: 'Nayra Atelier',
       category: 'eyeglasses',
       shape: 'Square',
       gender: 'Men',
@@ -150,9 +150,9 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     {
-      id: 'nyra-07',
+      id: 'nayra-07',
       name: 'Celeste Rimless Pure',
-      brand: 'Nyra Titanium',
+      brand: 'Nayra Titanium',
       category: 'titanium',
       shape: 'Round',
       gender: 'Women',
@@ -173,9 +173,9 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     {
-      id: 'nyra-08',
+      id: 'nayra-08',
       name: 'Mirage Oversized Sun',
-      brand: 'Nyra Sun',
+      brand: 'Nayra Sun',
       category: 'sunglasses',
       shape: 'Square',
       gender: 'Women',
@@ -197,9 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   ];
 
-  // --- Cart State Management ---
-  let cart = [];
-  let appliedPromoDiscount = 0; // 0.15 if NYRA15 applied
+  // --- UI State Management ---
   let activeSelectedColor = {}; // productId -> colorIndex
   let wishlist = new Set();
 
@@ -219,41 +217,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const liveSearchInput = document.getElementById('liveSearchInput');
   const searchResultsTray = document.getElementById('searchResultsTray');
 
-  // Mobile Menu Elements
+  // Mobile Menu & Bottom Bar Elements
   const mobileMenuToggle = document.getElementById('mobileMenuToggle');
   const mainNav = document.getElementById('mainNav');
-
-  // Cart Drawer Elements
-  const cartToggle = document.getElementById('cartToggle');
-  const cartBackdrop = document.getElementById('cartBackdrop');
-  const cartDrawer = document.getElementById('cartDrawer');
-  const cartCloseBtn = document.getElementById('cartCloseBtn');
-  const cartItemsContainer = document.getElementById('cartItemsContainer');
-  const cartCount = document.getElementById('cartCount');
-  const cartDrawerCount = document.getElementById('cartDrawerCount');
-  const cartSubtotal = document.getElementById('cartSubtotal');
-  const cartDiscount = document.getElementById('cartDiscount');
-  const discountLine = document.getElementById('discountLine');
-  const cartGrandTotal = document.getElementById('cartGrandTotal');
-  const promoCodeInput = document.getElementById('promoCodeInput');
-  const applyPromoBtn = document.getElementById('applyPromoBtn');
-  const promoNotice = document.getElementById('promoNotice');
-  const openCheckoutModalBtn = document.getElementById('openCheckoutModalBtn');
+  const navBackdrop = document.getElementById('navBackdrop');
+  const mobileNavClose = document.getElementById('mobileNavClose');
+  const mobileSearchBtn = document.getElementById('mobileSearchBtn');
 
   // Modals
   const productModalBackdrop = document.getElementById('productModalBackdrop');
   const productModalClose = document.getElementById('productModalClose');
   const productModalBody = document.getElementById('productModalBody');
-
-  const checkoutModalBackdrop = document.getElementById('checkoutModalBackdrop');
-  const checkoutModalClose = document.getElementById('checkoutModalClose');
-  const checkoutOrderTotal = document.getElementById('checkoutOrderTotal');
-  const completeOrderBtn = document.getElementById('completeOrderBtn');
-  const rxUploadZone = document.getElementById('rxUploadZone');
-  const rxFileInput = document.getElementById('rxFileInput');
-  const rxBrowseBtn = document.getElementById('rxBrowseBtn');
-  const rxUploadedFileName = document.getElementById('rxUploadedFileName');
-  const manualRxWrap = document.getElementById('manualRxWrap');
 
   const bookingConfirmationModal = document.getElementById('bookingConfirmationModal');
   const confModalClose = document.getElementById('confModalClose');
@@ -470,9 +444,9 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
             </div>
 
-            <div class="card-actions-row">
+          <div class="card-actions-row">
               <button class="btn btn-outline btn-sm quick-view-btn" data-modal-id="${item.id}">Quick View</button>
-              <button class="btn btn-primary btn-sm add-cart-btn" data-add-id="${item.id}">Add to Bag</button>
+              <button class="btn btn-primary btn-sm book-tryon-btn" data-frame-id="${item.id}">Book Try-On</button>
             </div>
           </div>
         </article>
@@ -502,7 +476,25 @@ document.addEventListener('DOMContentLoaded', () => {
     renderProducts();
   });
 
-  // Delegated clicks inside product grid (Swatches, Add to Cart, Quick View, Wishlist)
+  // Helper: Navigate to Booking Section for In-Store Try-On
+  function bookFrameTryOn(productId) {
+    const product = products.find(p => p.id === productId);
+    const examService = document.getElementById('examService');
+    if (examService && !examService.value) {
+      examService.value = 'Frame Styling Consultation';
+    }
+    const bookSection = document.getElementById('book-exam');
+    if (bookSection) {
+      bookSection.scrollIntoView({ behavior: 'smooth' });
+    }
+    if (product) {
+      const colorIdx = activeSelectedColor[productId] || 0;
+      const color = product.colors[colorIdx] || product.colors[0];
+      showToast(`Selected ${product.name} (${color.name}) for in-store try-on`);
+    }
+  }
+
+  // Delegated clicks inside product grid (Swatches, Book Try-On, Quick View, Wishlist)
   productsGrid.addEventListener('click', (e) => {
     // Swatch click
     const swatch = e.target.closest('.swatch-btn');
@@ -551,158 +543,11 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    // Add to Bag click
-    const addBtn = e.target.closest('.add-cart-btn');
-    if (addBtn) {
-      const prodId = addBtn.dataset.addId;
-      addToCart(prodId);
+    // Book Try-On click
+    const tryOnBtn = e.target.closest('.book-tryon-btn');
+    if (tryOnBtn) {
+      bookFrameTryOn(tryOnBtn.dataset.frameId);
       return;
-    }
-  });
-
-  // ==========================================================================
-  // Shopping Cart & Drawer Operations
-  // ==========================================================================
-  function openCart() {
-    cartBackdrop.classList.add('open');
-    cartDrawer.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeCart() {
-    cartBackdrop.classList.remove('open');
-    cartDrawer.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  cartToggle.addEventListener('click', openCart);
-  cartCloseBtn.addEventListener('click', closeCart);
-  cartBackdrop.addEventListener('click', closeCart);
-
-  function addToCart(productId, lensType = 'Single Vision Standard', lensPrice = 0) {
-    const product = products.find(p => p.id === productId);
-    if (!product) return;
-
-    const colorIdx = activeSelectedColor[productId] || 0;
-    const color = product.colors[colorIdx] || product.colors[0];
-
-    // Check if duplicate item exists
-    const existing = cart.find(item => item.id === productId && item.color.name === color.name && item.lensType === lensType);
-    if (existing) {
-      existing.quantity += 1;
-    } else {
-      cart.push({
-        id: product.id,
-        name: product.name,
-        brand: product.brand,
-        shape: product.shape,
-        price: product.price + lensPrice,
-        basePrice: product.price,
-        lensType: lensType,
-        color: color,
-        quantity: 1
-      });
-    }
-
-    updateCartUI();
-    showToast(`Added ${product.name} to your bag`);
-    openCart();
-  }
-
-  function updateCartUI() {
-    const totalCount = cart.reduce((acc, item) => acc + item.quantity, 0);
-    cartCount.textContent = totalCount;
-    cartDrawerCount.textContent = `${totalCount} item${totalCount === 1 ? '' : 's'}`;
-
-    if (cart.length === 0) {
-      cartItemsContainer.innerHTML = `
-        <div class="empty-cart-state">
-          <svg class="icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-          </svg>
-          <h4>Your bag is empty</h4>
-          <p>Explore our designer collections and find your signature frame.</p>
-          <a href="#collections" class="btn btn-outline btn-sm" onclick="document.getElementById('cartCloseBtn').click();">Browse Eyewear</a>
-        </div>
-      `;
-      cartSubtotal.textContent = '$0.00';
-      cartGrandTotal.textContent = '$0.00';
-      discountLine.classList.add('hidden');
-      return;
-    }
-
-    const subtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
-    const discount = subtotal * appliedPromoDiscount;
-    const grandTotal = Math.max(0, subtotal - discount);
-
-    cartSubtotal.textContent = `$${subtotal.toFixed(2)}`;
-    if (appliedPromoDiscount > 0) {
-      discountLine.classList.remove('hidden');
-      cartDiscount.textContent = `-$${discount.toFixed(2)}`;
-    } else {
-      discountLine.classList.add('hidden');
-    }
-    cartGrandTotal.textContent = `$${grandTotal.toFixed(2)}`;
-    checkoutOrderTotal.textContent = `$${grandTotal.toFixed(2)}`;
-
-    cartItemsContainer.innerHTML = cart.map((item, idx) => `
-      <div class="cart-item-card">
-        <div class="cart-item-thumb">
-          ${generateFrameSvg(item.shape, item.color.stroke, item.color.fill, 75, 45)}
-        </div>
-        <div class="cart-item-details">
-          <div class="cart-item-title">${item.name}</div>
-          <div class="cart-item-lens">${item.lensType}</div>
-          <div class="cart-item-color">Color: ${item.color.name}</div>
-          <div class="cart-item-bottom">
-            <div class="qty-control">
-              <button class="qty-btn" data-cart-action="dec" data-idx="${idx}">-</button>
-              <span class="qty-number">${item.quantity}</span>
-              <button class="qty-btn" data-cart-action="inc" data-idx="${idx}">+</button>
-            </div>
-            <div class="cart-item-price">$${(item.price * item.quantity).toFixed(2)}</div>
-            <button class="cart-item-remove" data-cart-action="del" data-idx="${idx}">Remove</button>
-          </div>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  // Delegated events for cart items
-  cartItemsContainer.addEventListener('click', (e) => {
-    const actionBtn = e.target.closest('[data-cart-action]');
-    if (!actionBtn) return;
-    const action = actionBtn.dataset.cartAction;
-    const idx = parseInt(actionBtn.dataset.idx, 10);
-
-    if (action === 'inc') {
-      cart[idx].quantity += 1;
-    } else if (action === 'dec') {
-      if (cart[idx].quantity > 1) {
-        cart[idx].quantity -= 1;
-      } else {
-        cart.splice(idx, 1);
-      }
-    } else if (action === 'del') {
-      cart.splice(idx, 1);
-    }
-    updateCartUI();
-  });
-
-  // Promo code handler
-  applyPromoBtn.addEventListener('click', () => {
-    const code = promoCodeInput.value.trim().toUpperCase();
-    if (code === 'NYRA15') {
-      appliedPromoDiscount = 0.15;
-      promoNotice.className = 'promo-msg success';
-      promoNotice.textContent = 'Promo NYRA15 applied: 15% discount granted!';
-      updateCartUI();
-    } else if (code === '') {
-      promoNotice.textContent = '';
-    } else {
-      promoNotice.className = 'promo-msg error';
-      promoNotice.textContent = 'Invalid promo code. Try NYRA15 for 15% off.';
     }
   });
 
@@ -746,14 +591,14 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </div>
 
-        <!-- Lens Option Dropdown -->
+        <!-- Lens Option Estimator -->
         <div class="modal-lens-selector">
-          <label for="modalLensPackage">Choose Prescription / Lens Type:</label>
+          <label for="modalLensPackage">Estimate Price with Lens Type:</label>
           <select id="modalLensPackage" class="filter-select">
             <option value="0|Single Vision Standard (Included)" selected>High-Clarity Single Vision ($0)</option>
-            <option value="45|Nyra BlueGuard™ Filter (+$45)">Nyra BlueGuard™ Screen Defense (+$45)</option>
+            <option value="45|Nayra BlueGuard™ Filter (+$45)">Nayra BlueGuard™ Screen Defense (+$45)</option>
             <option value="85|Transitions® Adaptive Photochromic (+$85)">Transitions® Adaptive Sun (+$85)</option>
-            <option value="140|Nyra HD Digital Progressive (+$140)">Nyra HD Progressive Multi-focal (+$140)</option>
+            <option value="140|Nayra HD Digital Progressive (+$140)">Nayra HD Progressive Multi-focal (+$140)</option>
           </select>
         </div>
 
@@ -761,8 +606,8 @@ document.addEventListener('DOMContentLoaded', () => {
           $${product.price}
         </div>
 
-        <button class="btn btn-primary btn-block btn-lg" id="modalAddCartBtn">
-          Add to Bag
+        <button class="btn btn-primary btn-block btn-lg" id="modalBookTryOnBtn">
+          Book In-Store Try-On
         </button>
       </div>
     `;
@@ -785,7 +630,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Hook lens package change price calculation
+    // Hook lens package change price estimation
     const lensSelect = document.getElementById('modalLensPackage');
     const modalTotalPrice = document.getElementById('modalTotalPrice');
     lensSelect.addEventListener('change', () => {
@@ -794,13 +639,10 @@ document.addEventListener('DOMContentLoaded', () => {
       modalTotalPrice.textContent = `$${product.price + addOn}`;
     });
 
-    // Add to cart from modal
-    document.getElementById('modalAddCartBtn').addEventListener('click', () => {
-      const parts = lensSelect.value.split('|');
-      const addOn = parseFloat(parts[0]);
-      const lensName = parts[1];
-      addToCart(product.id, lensName, addOn);
+    // Book try-on from modal
+    document.getElementById('modalBookTryOnBtn').addEventListener('click', () => {
       closeQuickViewModal();
+      bookFrameTryOn(product.id);
     });
   }
 
@@ -812,80 +654,6 @@ document.addEventListener('DOMContentLoaded', () => {
   productModalClose.addEventListener('click', closeQuickViewModal);
   productModalBackdrop.addEventListener('click', (e) => {
     if (e.target === productModalBackdrop) closeQuickViewModal();
-  });
-
-  // ==========================================================================
-  // Checkout & Prescription Modal Operations
-  // ==========================================================================
-  openCheckoutModalBtn.addEventListener('click', () => {
-    if (cart.length === 0) {
-      showToast('Please add at least one frame to proceed');
-      return;
-    }
-    closeCart();
-    checkoutModalBackdrop.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  });
-
-  function closeCheckoutModal() {
-    checkoutModalBackdrop.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  checkoutModalClose.addEventListener('click', closeCheckoutModal);
-  checkoutModalBackdrop.addEventListener('click', (e) => {
-    if (e.target === checkoutModalBackdrop) closeCheckoutModal();
-  });
-
-  // Rx Method switcher (upload vs manual)
-  const rxOptions = document.querySelectorAll('input[name="rxMethod"]');
-  rxOptions.forEach(opt => {
-    opt.addEventListener('change', () => {
-      if (opt.value === 'manual') {
-        manualRxWrap.classList.remove('hidden');
-        rxUploadZone.classList.add('hidden');
-      } else if (opt.value === 'upload') {
-        manualRxWrap.classList.add('hidden');
-        rxUploadZone.classList.remove('hidden');
-      } else {
-        manualRxWrap.classList.add('hidden');
-        rxUploadZone.classList.add('hidden');
-      }
-    });
-  });
-
-  // Simulated File Upload Handling
-  rxBrowseBtn.addEventListener('click', () => rxFileInput.click());
-  rxUploadZone.addEventListener('click', (e) => {
-    if (e.target !== rxBrowseBtn) rxFileInput.click();
-  });
-
-  rxFileInput.addEventListener('change', () => {
-    if (rxFileInput.files && rxFileInput.files[0]) {
-      const file = rxFileInput.files[0];
-      rxUploadedFileName.textContent = `✓ Attached: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
-      showToast('Prescription slip verified');
-    }
-  });
-
-  // Complete Order Demo
-  completeOrderBtn.addEventListener('click', () => {
-    const chkName = document.getElementById('chkName').value.trim();
-    const chkPhone = document.getElementById('chkPhone').value.trim();
-    const chkAddress = document.getElementById('chkAddress').value.trim();
-
-    if (!chkName || !chkPhone || !chkAddress) {
-      alert('Please fill in your recipient name, phone, and shipping address.');
-      return;
-    }
-
-    const orderRef = 'NYRA-' + Math.floor(100000 + Math.random() * 900000);
-    closeCheckoutModal();
-    cart = [];
-    appliedPromoDiscount = 0;
-    updateCartUI();
-    showToast(`Order #${orderRef} confirmed! We will notify you once edged.`);
-    alert(`🎉 Thank you, ${chkName}!\n\nYour optical order [${orderRef}] has been processed.\nOur lab opticians will craft your prescription and ship to: ${chkAddress}.\n\nA confirmation has been sent to your phone: ${chkPhone}.`);
   });
 
   // ==========================================================================
@@ -985,17 +753,17 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <div class="product-pricing-row">
               <span class="product-price">$${item.price}</span>
-              <button class="btn btn-primary btn-sm add-cart-btn" data-add-id="${item.id}">Add to Bag</button>
+              <button class="btn btn-primary btn-sm book-tryon-btn" data-frame-id="${item.id}">Book Try-On</button>
             </div>
           </div>
         </div>
       `;
     }).join('');
 
-    // Attach Add to cart on recommended items
-    recommendedFramesContainer.querySelectorAll('.add-cart-btn').forEach(btn => {
+    // Attach Book Try-On on recommended items
+    recommendedFramesContainer.querySelectorAll('.book-tryon-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        addToCart(btn.dataset.addId);
+        bookFrameTryOn(btn.dataset.frameId);
       });
     });
   }
@@ -1011,7 +779,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const lensData = {
     single: {
       class: '',
-      title: 'Nyra High-Clarity Single Vision',
+      title: 'Nayra High-Clarity Single Vision',
       price: 'Included',
       label: 'Single Vision Clear (Anti-Reflective)',
       text: 'Engineered for dedicated distance, intermediate, or near reading. Features diamond anti-scratch coatings, 100% UV400 radiation shielding, and hydrophobic moisture repellent.',
@@ -1023,7 +791,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     blue: {
       class: 'lens-blue',
-      title: 'Nyra BlueGuard™ Filter Lens',
+      title: 'Nayra BlueGuard™ Filter Lens',
       price: '+$45 Add-on',
       label: 'BlueGuard™ 450nm Defense',
       text: 'Shields against high-energy visible (HEV) blue light emitted by smart displays, monitors, and fluorescent ceiling lights. Prevents digital eyestrain, headaches, and sleep cycle disruption.',
@@ -1047,7 +815,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     progressive: {
       class: 'lens-progressive',
-      title: 'Nyra HD Digital Freeform Progressive',
+      title: 'Nayra HD Digital Freeform Progressive',
       price: '+$140 Add-on',
       label: 'HD Progressive Multi-Focal Corridor',
       text: 'Seamless vision across all distances with zero visible demarcation lines. Point-by-point digital back-surface wavefront surfacing eliminates edge distortion swim and blur.',
@@ -1123,7 +891,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const email = document.getElementById('patientEmail').value.trim();
     const insurance = document.getElementById('insuranceProvider').value;
 
-    const bookingId = 'NYRA-EX-' + Math.floor(1000 + Math.random() * 9000);
+    const bookingId = 'NAYRA-EX-' + Math.floor(1000 + Math.random() * 9000);
 
     confDetailsCard.innerHTML = `
       <div class="conf-row"><span>Appointment ID:</span> <strong>#${bookingId}</strong></div>
@@ -1234,19 +1002,70 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==========================================================================
-  // Mobile Navigation Drawer Toggle
+  // Mobile Navigation Drawer & Quick Bottom Bar
   // ==========================================================================
+  function openMobileNav() {
+    mobileMenuToggle.classList.add('active');
+    mobileMenuToggle.setAttribute('aria-expanded', 'true');
+    mainNav.classList.add('open');
+    if (navBackdrop) navBackdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMobileNav() {
+    mobileMenuToggle.classList.remove('active');
+    mobileMenuToggle.setAttribute('aria-expanded', 'false');
+    mainNav.classList.remove('open');
+    if (navBackdrop) navBackdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
   mobileMenuToggle.addEventListener('click', () => {
-    mobileMenuToggle.classList.toggle('active');
-    mainNav.classList.toggle('open');
+    if (mainNav.classList.contains('open')) {
+      closeMobileNav();
+    } else {
+      openMobileNav();
+    }
   });
 
-  // Close mobile nav when clicking any link
-  mainNav.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-      mobileMenuToggle.classList.remove('active');
-      mainNav.classList.remove('open');
+  if (mobileNavClose) {
+    mobileNavClose.addEventListener('click', closeMobileNav);
+  }
+
+  if (navBackdrop) {
+    navBackdrop.addEventListener('click', closeMobileNav);
+  }
+
+  // Close mobile nav when clicking any link or CTA inside it
+  mainNav.querySelectorAll('.nav-link, .mobile-nav-cta').forEach(link => {
+    link.addEventListener('click', closeMobileNav);
+  });
+
+  // Mobile Bottom Bar quick triggers
+  if (mobileSearchBtn) {
+    mobileSearchBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      headerSearchBar.classList.add('active');
+      setTimeout(() => liveSearchInput.focus(), 180);
     });
+  }
+
+  // Close open drawers/modals on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (mainNav.classList.contains('open')) closeMobileNav();
+    if (productModalBackdrop.classList.contains('open')) closeQuickViewModal();
+    if (bookingConfirmationModal.classList.contains('open')) {
+      bookingConfirmationModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    if (rxGuideModal.classList.contains('open')) {
+      rxGuideModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    if (headerSearchBar.classList.contains('active')) {
+      headerSearchBar.classList.remove('active');
+    }
   });
 
   // ==========================================================================
@@ -1282,7 +1101,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const newsletterForm = document.getElementById('newsletterForm');
   newsletterForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    showToast('Welcome to the Nyra Vision Insider newsletter!');
+    showToast('Welcome to the Nayra Vision Insider newsletter!');
     newsletterForm.reset();
   });
 
