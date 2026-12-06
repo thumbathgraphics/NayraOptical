@@ -444,7 +444,7 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
             </div>
 
-          div class="card-actions-row">
+          <div class="card-actions-row">
               <button class="btn btn-outline btn-sm quick-view-btn" data-modal-id="${item.id}">Quick View</button>
               <button class="btn btn-primary btn-sm book-tryon-btn" data-frame-id="${item.id}">Book Try-On</button>
             </div>
